@@ -1,0 +1,223 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+
+body {
+  background-color: #0c0c10;
+  color: #ffffff;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* التحكم في الشاشات */
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* تصميم البطاقات */
+.card {
+  background: #14141c;
+  padding: 40px 30px;
+  border-radius: 20px;
+  border: 1px solid #2a2a38;
+  box-shadow: 0 10px 30px rgba(255, 77, 109, 0.15);
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+.card h2 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.card p {
+  color: #a0a0b0;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* حقل الإدخال (النص ظاهر بوضوح لأنه type="text") */
+input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #0c0c10;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input[type="text"]:focus {
+  border-color: #ff4d6d;
+  box-shadow: 0 0 10px rgba(255, 77, 109, 0.3);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff758f;
+  transform: translateY(-2px);
+}
+
+.error {
+  color: #ff4d6d !important;
+  margin-top: 10px;
+  margin-bottom: 0 !important;
+  height: 20px;
+}
+
+/* تصميم ماسح البصمة */
+.fingerprint-scanner {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #1a1a24;
+  border: 2px solid #ff4d6d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  transition: 0.3s;
+}
+
+.fingerprint-scanner:active,
+.fingerprint-scanner.scanning {
+  box-shadow: 0 0 25px rgba(255, 77, 109, 0.6);
+  transform: scale(0.95);
+}
+
+.fp-icon {
+  width: 60px;
+  height: 60px;
+  color: #ff4d6d;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #ff4d6d;
+  box-shadow: 0 0 10px #ff4d6d;
+  display: none;
+}
+
+.fingerprint-scanner.scanning .scan-line {
+  display: block;
+  animation: scan 1.2s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0;
+  }
+}
+
+.status-text {
+  color: #ff4d6d !important;
+  font-weight: bold;
+}
+
+/* تصميم شاشة القلب */
+.heart-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: heartbeat 2s infinite ease-in-out;
+}
+
+.love-word {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(255, 77, 109, 0.8);
+  opacity: 0;
+  animation: appear 0.5s forwards;
+}
+
+.center-message {
+  position: relative;
+  z-index: 10;
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow:
+    0 0 20px #ff4d6d,
+    0 0 40px #ff4d6d;
+  direction: ltr;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
